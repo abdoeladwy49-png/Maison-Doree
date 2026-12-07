@@ -1,0 +1,9 @@
+.git
+.gitignore
+.github
+docs
+README.md
+deployment.yaml
+Dockerfile
+.dockerignore
+*.md
