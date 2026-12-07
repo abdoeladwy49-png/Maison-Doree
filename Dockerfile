@@ -4,7 +4,7 @@ FROM nginx:alpine
 
 LABEL org.opencontainers.image.title="Maison Doree" \
       org.opencontainers.image.description="Luxury jewelry static website served by Nginx" \
-      org.opencontainers.image.source="https://github.com/YOUR_GITHUB_USERNAME/maison-doree"
+      org.opencontainers.image.source="https://github.com/abdoeladwy49-png/maison-doree"
 
 # Copy the website into the Nginx document root.
 # Paths are copied explicitly so build/deployment files never end up publicly served.

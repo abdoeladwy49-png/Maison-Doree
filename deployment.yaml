@@ -24,8 +24,8 @@ spec:
     spec:
       containers:
         - name: maison-doree-container
-          # Replace YOUR_USERNAME with your Docker Hub username before applying.
-          image: YOUR_USERNAME/maison-doree:v1
+          # Replace abdoeladwy49 with your Docker Hub username before applying.
+          image: abdoeladwy49/maison-doree:v1
           imagePullPolicy: Always
 
           ports:

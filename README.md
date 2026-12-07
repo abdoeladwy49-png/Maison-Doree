@@ -9,6 +9,9 @@ A luxury jewelry landing page from [TemplateMo](https://templatemo.com/tm-611-ma
 ![CSS3](https://img.shields.io/badge/CSS3-1572B6?logo=css3&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black)
 
+**GitHub repository:** <https://github.com/abdoeladwy49-png/Maison-Doree>
+**Docker Hub image:** <https://hub.docker.com/r/abdoeladwy49/maison-doree>
+
 ---
 
 ## 1. Project Overview
@@ -50,7 +53,7 @@ The page includes:
 | Markup | HTML5 | Semantic single-page structure |
 | Styling | CSS3 (custom properties, grid, flexbox, animations) | Responsive luxury design |
 | Behavior | Vanilla JavaScript (ES6) | Header scroll effect, mobile nav, hero slideshow, form handling, scroll reveal |
-| Web server | **Nginx 1.29 (Alpine)** | Serves static assets with a tiny image footprint |
+| Web server | **Nginx (Alpine)** | Serves static assets with a tiny image footprint |
 | Containerization | **Docker** | Reproducible image builds |
 | Registry | **Docker Hub** | Image distribution |
 | Orchestration | **Kubernetes** | 3-replica Deployment, Service, probes, resource limits |
@@ -132,29 +135,29 @@ docker stop maison-doree && docker rm maison-doree
 
 ## 6. Docker Hub
 
-Replace `YOUR_USERNAME` with your Docker Hub username.
+The image is published to Docker Hub under the `abdoeladwy49` account.
 
 ```bash
 docker login
 
-docker build -t YOUR_USERNAME/maison-doree:v1 .
+docker build -t abdoeladwy49/maison-doree:v1 .
 
-docker push YOUR_USERNAME/maison-doree:v1
+docker push abdoeladwy49/maison-doree:v1
 ```
 
-**Docker Hub image link:** <https://hub.docker.com/r/YOUR_USERNAME/maison-doree>
+**Docker Hub image link:** <https://hub.docker.com/r/abdoeladwy49/maison-doree>
 
 Optional versioning:
 
 ```bash
-docker tag YOUR_USERNAME/maison-doree:v1 YOUR_USERNAME/maison-doree:latest
-docker push YOUR_USERNAME/maison-doree:latest
+docker tag abdoeladwy49/maison-doree:v1 abdoeladwy49/maison-doree:latest
+docker push abdoeladwy49/maison-doree:latest
 ```
 
 If you rebuild after changing files, use a new tag (`v2`) or `--no-cache` to avoid a stale image:
 
 ```bash
-docker build --no-cache -t YOUR_USERNAME/maison-doree:v2 .
+docker build --no-cache -t abdoeladwy49/maison-doree:v2 .
 ```
 
 ---
@@ -166,10 +169,10 @@ docker build --no-cache -t YOUR_USERNAME/maison-doree:v2 .
 - A Kubernetes cluster: Docker Desktop (enable Kubernetes), Minikube, Kind, or a cloud cluster
 - `kubectl` configured against that cluster
 - The image pushed to Docker Hub (step 6)
-- `deployment.yaml` updated with your username
+- `deployment.yaml` already references the published image:
 
 ```yaml
-image: YOUR_USERNAME/maison-doree:v1
+image: abdoeladwy49/maison-doree:v1
 ```
 
 ### Apply
@@ -271,7 +274,7 @@ Save it as `docs/screenshots/kubectl-pods.png`, then embed it here:
 |---------|-------|-----|
 | `Cannot connect to the Docker daemon` | Docker Desktop is not running | Start Docker Desktop and wait for "Engine running" |
 | Website loads but images are broken | Wrong build context | Run `docker build` from the project root that contains `index.html` and `images/` |
-| Pods show `ErrImagePull` / `ImagePullBackOff` | Placeholder username, image not pushed, or private repo | Replace `YOUR_USERNAME`, run `docker push`, or add an `imagePullSecrets` secret |
+| Pods show `ErrImagePull` / `ImagePullBackOff` | Wrong username, image not pushed, or private repo | Check the image name, run `docker push`, or add an `imagePullSecrets` secret |
 | Pods show `CrashLoopBackOff` | Nginx failed to start | `kubectl logs` and `kubectl describe pod` to inspect |
 | `localhost:30080` not reachable | Cluster networking restrictions | Use `kubectl port-forward service/maison-doree-service 8081:80` |
 | Old content after rebuild | Node cached the previous image / same `v1` tag | Use a new tag (`v2`), set `imagePullPolicy: Always`, and restart the rollout |
