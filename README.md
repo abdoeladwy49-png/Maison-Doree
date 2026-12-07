@@ -207,6 +207,8 @@ maison-doree-deployment-xxxxxxxxx-ccccc 1/1     Running   0          30s
 http://localhost:30080
 ```
 
+> **Note:** Docker Desktop's built-in **kind** cluster does not publish NodePorts on the host. With that cluster, use the port-forward command below (verified at `http://localhost:8081`). On Minikube or a cloud cluster, the NodePort works directly.
+
 **Port-forward (works on any cluster, including remote ones):**
 
 ```bash
@@ -254,17 +256,9 @@ kubectl delete -f deployment.yaml
 
 ### Kubernetes — 3 running Pods
 
-Add a terminal screenshot after deploying:
-
-```bash
-kubectl get pods -l app=maison-doree
-```
-
-Save it as `docs/screenshots/kubectl-pods.png`, then embed it here:
-
-```markdown
 ![Three running Pods](docs/screenshots/kubectl-pods.png)
-```
+
+Verified locally on Docker Desktop's Kubernetes cluster: `3/3` replicas available, all Pods `Running`, and the site served through the Service on port 8081.
 
 ---
 
